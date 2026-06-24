@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi Sewa Saya — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0a3663; --orange: #e06a3b; --bg-light: #f4f7f6; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; background-color: var(--bg-light); }
+    nav { background: var(--navy); color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+    nav .logo { font-size: 20px; font-weight: 700; text-decoration: none; color: white; }
+    nav .logo span { color: var(--orange); }
+    nav .btn-back { color: white; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    h2 { color: var(--navy); margin-bottom: 30px; }
+    .transaction-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 20px; border-left: 5px solid var(--orange); }
+    .badge-status { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background-color: #ffe8cc; color: #d9480f; margin-bottom: 12px; }
+    .badge-status.success { background-color: #d3f9d8; color: #2b8a3e; }
+    .tx-details { font-size: 14px; color: #666; line-height: 1.6; }
+    .otp-box { margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ddd; display: flex; gap: 10px; align-items: center; }
+    .otp-box input { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; width: 100px; text-align: center; font-weight: bold; }
+    .btn-verify { background: var(--navy); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Campus<span>Need</span></a>
+    <a href="dashboard.html" class="btn-back">← Kembali ke Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <h2>🔑 Riwayat Transaksi Modul Sewa (Rent)</h2>
+
+    <div class="transaction-card">
+      <span class="badge-status" id="statusSewa">⏳ Menunggu COD & Konfirmasi OTP Pertemuan</span>
+      <div>
+        <h3 id="txNamaBarang" style="margin:0 0 10px 0;">Memuat nama barang...</h3>
+        <div class="tx-details">
+          <span>Durasi Peminjaman: <strong id="txDurasi">1 Hari</strong></span><br>
+          <span>Total Biaya Sewa: <strong id="txBiaya">Rp0</strong></span><br>
+          <span>Dana Jaminan (Deposit): <strong style="color: #d9480f;" id="txDeposit">Rp50.000</strong></span><br>
+          <span>Pemberi Sewa: Aprillia / Revany (Teknik Informatika)</span><br>
+          <span>📍 Lokasi Perjanjian: <strong>Lobi Fakultas Sains & Teknologi (FST)</strong></span>
+        </div>
+      </div>
+      
+      <div class="otp-box" id="otpSection">
+        <label style="font-size: 13px;">Masukkan Kode OTP dari pemilik saat serah terima barang:</label>
+        <input type="text" id="otpSewaInput" placeholder="1234" maxlength="4">
+        <button class="btn-verify" onclick="verifikasiOtpVar()">Selesaikan Verifikasi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Membaca data dinamis hasil pilihan user dari localStorage
+    const nama = localStorage.getItem('checkout_nama') || "Kamera DSLR Canon EOS 700D";
+    const durasi = localStorage.getItem('checkout_durasi') || "1";
+    const totalSewa = parseInt(localStorage.getItem('checkout_total_sewa')) || 50000;
+    const deposit = parseInt(localStorage.getItem('checkout_deposit')) || 50000;
+
+    document.getElementById('txNamaBarang').innerText = nama;
+    document.getElementById('txDurasi').innerText = durasi + ' Hari';
+    document.getElementById('txBiaya').innerText = 'Rp' + totalSewa.toLocaleString('id-ID');
+    document.getElementById('txDeposit').innerText = 'Rp' + deposit.toLocaleString('id-ID');
+
+    function verifikasiOtpVar() {
+      const input = document.getElementById('otpSewaInput').value;
+      if(input.length === 4) {
+        alert('Verifikasi Berhasil! OTP valid. Status sewa kini AKTIF. Dana jaminan didepositkan dengan aman di sistem.');
+        document.getElementById('statusSewa').innerText = '✅ Sewa Sedang Berjalan (Masa Pinjam Dimulai)';
+        document.getElementById('statusSewa').className = 'badge-status success';
+        document.getElementById('otpSection').style.display = 'none';
+      } else {
+        alert('Masukkan 4 digit OTP dengan benar!');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Mahasiswa — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a3663;
+      --orange: #e06a3b;
+      --bg: #f4f7f6;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      background-color: var(--bg);
+    }
+    /* Header Dashboard */
+    .dash-header {
+      background: var(--navy);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dash-header h1 { margin: 0; font-size: 22px; }
+    .user-profile { font-weight: 600; }
+    
+    /* Main Layout */
+    .dash-container {
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .welcome-box {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      margin-bottom: 30px;
+    }
+    
+    /* Action Buttons */
+    .action-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card.rent-action { border-top: 4px solid var(--orange); }
+    .card.sell-action { border-top: 4px solid var(--navy); }
+    .card h3 { margin-top: 0; color: #333; }
+    .btn-action {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-rent { background: var(--orange); color: white; }
+    .btn-sell { background: var(--navy); color: white; }
+  </style>
+</head>
+<body>
+
+  <header class="dash-header">
+    <h1>Campus<span>Need</span> Dashboard</h1>
+    <div class="user-profile">👋 Halo, Mahasiswa UIN!</div>
+  </header>
+
+  <div class="dash-container">
+    <div class="welcome-box">
+      <h2>Selamat Datang di Ekosistem CampusNeed!</h2>
+      <p>Status Akun: <span style="color: green; font-weight: bold;">Terverifikasi KTM ✅</span></p>
+    </div>
+
+    <div class="action-cards">
+      <div class="card rent-action">
+        <h3>🔑 Modul Sewa (Rent)</h3>
+        <p>Butuh laptop, kamera, atau jas lab untuk tugas kuliah besok pagi?</p>
+        <a href="sewa.html" class="btn-action btn-rent">Cari Barang Sewaan</a>
+      </div>
+
+      <div class="card sell-action">
+        <h3>♻️ Modul Jual (Preloved)</h3>
+        <p>Mau lulus atau pindah kosan? Jual barang kosmu ke sesama mahasiswa.</p>
+        <a href="preloved.html" class="btn-action btn-sell">Cari Barang Preloved</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

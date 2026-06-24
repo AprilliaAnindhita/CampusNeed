@@ -1,0 +1,849 @@
+/* ============================================================
+   style.css — CampusNeed Landing Page
+   Struktur:
+   1. Reset & Variabel Warna
+   2. Base / Body
+   3. Navbar
+   4. Hero
+   5. Section Umum (wrapper, label, judul)
+   6. Section: Masalah
+   7. Section: Fitur (Modul Rent & Sell)
+   8. Section: Keamanan
+   9. Section: USP
+   10. Section: Alur / Flow
+   11. Section: Tim
+   12. Section: CTA
+   13. Footer
+   14. Responsive (Mobile)
+   ============================================================ */
+
+
+/* ============================================================
+   1. RESET & VARIABEL WARNA
+   Ubah warna brand di sini, akan otomatis berubah di seluruh halaman
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy:         #003366;
+  --navy-light:   #004080;
+  --navy-dark:    #001a33;
+  --orange:       #FF823A;
+  --orange-light: #FF9A5C;
+  --orange-pale:  #FFF3EC;
+  --white:        #FFFFFF;
+  --gray-50:      #F8F9FA;
+  --gray-100:     #F1F3F5;
+  --gray-200:     #E9ECEF;
+  --gray-400:     #868E96;
+  --gray-600:     #495057;
+  --gray-800:     #212529;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ============================================================
+   2. BASE / BODY
+   ============================================================ */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--gray-800);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-200);
+  z-index: 100;
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: 100%x;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+
+.logo-text span {
+  color: var(--orange);
+}
+
+/* Atur ukuran gambar logo baru */
+/* ============================================================
+   PERBAIKAN LOGO BARU (HAPUS BACKGROUND)
+   ============================================================ */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Mengatur jarak antara icon logo dan teks */
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 38px;        /* Mengatur tinggi logo agar pas di navbar */
+  width: auto;         /* Lebar otomatis mengikuti proporsi asli */
+  display: block;
+  object-fit: contain;
+  
+  /* Hapus filter atau mix-blend-mode lama jika masih ada */
+  mix-blend-mode: normal; 
+  filter: none; 
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-600);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--navy);
+}
+
+/* Tombol di navbar */
+.btn-nav {
+  background: var(--navy);
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 8px;
+  transition: background 0.2s !important;
+}
+
+.btn-nav:hover {
+  background: var(--navy-light) !important;
+  color: white !important;
+}
+
+
+/* ============================================================
+   4. HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #001a33 0%, #003366 50%, #004080 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 120px 2rem 60px;
+}
+
+/* Dekorasi lingkaran cahaya latar belakang */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255, 130, 58, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255, 130, 58, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Diubah menjadi 1 kolom penuh dan rata tengah sesuai image_28c382.jpg */
+.hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: block;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Badge "Platform Mahasiswa UIN Jakarta" di tengah */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 130, 58, 0.15);
+  border: 1px solid rgba(255, 130, 58, 0.3);
+  color: var(--orange-light);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 2rem;
+  max-width: 650px;
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.hero p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+}
+
+/* Grup tombol CTA sejajar di tengah */
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+/* Tombol utama (oranye) */
+.btn-primary {
+  background: var(--orange);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--orange-light);
+  transform: translateY(-1px);
+}
+
+/* Tombol sekunder (transparan) */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Style Baru untuk Baris Statistik di bawah */
+.hero-stats-row {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 700px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2.5rem;
+  gap: 2rem;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-item h3 {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.stat-item p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+
+/* ============================================================
+   5. SECTION UMUM
+   Wrapper dan elemen heading yang dipakai di semua section
+   ============================================================ */
+section {
+  padding: 90px 2rem;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--orange);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 16px;
+  color: var(--gray-400);
+  max-width: 580px;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   6. SECTION: MASALAH
+   ============================================================ */
+.problem {
+  background: var(--gray-50);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.problem-card {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 1.75rem;
+}
+
+.problem-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 1rem;
+}
+
+/* Warna background icon per card — bisa diubah bebas */
+.problem-icon.p1 { background: #FEF3C7; }
+.problem-icon.p2 { background: #FCE7F3; }
+.problem-icon.p3 { background: #E0F2FE; }
+
+.problem-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.problem-card p {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.65;
+}
+
+
+/* ============================================================
+   7. SECTION: FITUR (Modul Rent & Sell)
+   ============================================================ */
+.how {
+  background: white;
+}
+
+.modules-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.module-card {
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card Sewa — background gelap */
+.module-card.rent {
+  background: var(--navy);
+}
+
+/* Card Jual — background putih-oranye */
+.module-card.sell {
+  background: var(--orange-pale);
+  border: 1px solid #FFD5B5;
+}
+
+.module-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+}
+
+.module-card.rent .module-tag {
+  background: rgba(255, 130, 58, 0.2);
+  color: var(--orange-light);
+}
+
+.module-card.sell .module-tag {
+  background: rgba(0, 51, 102, 0.1);
+  color: var(--navy);
+}
+
+.module-card h3 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.module-card.rent h3 { color: white; }
+.module-card.sell h3 { color: var(--navy); }
+
+.module-card > p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.module-card.rent > p { color: rgba(255, 255, 255, 0.65); }
+.module-card.sell > p { color: var(--gray-600); }
+
+/* Daftar fitur di dalam card */
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.module-card.rent .feature-list li { color: rgba(255, 255, 255, 0.8); }
+.module-card.sell .feature-list li { color: var(--gray-600); }
+
+/* Icon centang bulat */
+.check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.module-card.rent .check { background: var(--orange); color: white; }
+.module-card.sell .check { background: var(--navy);   color: white; }
+
+
+/* ============================================================
+   8. SECTION: KEAMANAN
+   ============================================================ */
+.security {
+  background: var(--gray-50);
+}
+
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.security-card {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.security-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.security-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.security-card p {
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   9. SECTION: USP (Keunggulan)
+   ============================================================ */
+.usp {
+  background: white;
+}
+
+.usp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.usp-card {
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--gray-200);
+  position: relative;
+}
+
+/* Angka besar dekorasi di pojok kanan */
+.usp-num {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--gray-100);
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.usp-icon {
+  font-size: 32px;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.usp-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.usp-card p {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.65;
+}
+
+
+/* ============================================================
+   10. SECTION: ALUR / FLOW (Cara Kerja)
+   ============================================================ */
+.flow {
+  background: var(--navy);
+}
+
+.flow .section-title { color: white; }
+.flow .section-sub   { color: rgba(255, 255, 255, 0.6); }
+.flow .section-label { color: var(--orange); }
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+  position: relative;
+}
+
+/* Garis penghubung antar langkah */
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: calc(12.5% + 12px);
+  right: calc(12.5% + 12px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.flow-step {
+  text-align: center;
+  position: relative;
+}
+
+.step-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.flow-step h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.flow-step p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.55;
+}
+
+
+/* ============================================================
+   11. SECTION: TIM
+   ============================================================ */
+.team {
+  background: var(--gray-50);
+}
+
+.team-grid {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  justify-content: center;
+}
+
+.team-card {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  padding: 2.25rem;
+  text-align: center;
+  width: 280px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  margin: 0 auto 1rem;
+}
+
+.team-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.team-card .nim {
+  font-size: 13px;
+  color: var(--gray-400);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.team-card .uni {
+  font-size: 12px;
+  color: var(--gray-600);
+  line-height: 1.5;
+  border-top: 1px solid var(--gray-200);
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+
+/* ============================================================
+   12. SECTION: CTA (Call to Action)
+   ============================================================ */
+.cta-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  text-align: center;
+  padding: 90px 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255, 130, 58, 0.15) 0%, transparent 70%);
+}
+
+.cta-section h2 {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+}
+
+.cta-section h2 span {
+  color: var(--orange);
+}
+
+.cta-section p {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 2.5rem;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+footer {
+  background: var(--navy-dark);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer span {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   14. RESPONSIVE — MOBILE (layar < 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+
+  /* Hero: jadi 1 kolom, sembunyikan visual card */
+  .hero-inner       { grid-template-columns: 1fr; }
+  .hero-visual      { display: none; }
+  .hero h1          { font-size: 38px; }
+
+  /* Grid 3 kolom jadi 1 kolom */
+  .problem-grid,
+  .usp-grid         { grid-template-columns: 1fr; }
+
+  /* Grid 2 kolom jadi 1 kolom */
+  .modules-wrap,
+  .security-grid    { grid-template-columns: 1fr; }
+
+  /* Flow 4 kolom jadi 2 kolom, sembunyikan garis */
+  .flow-steps       { grid-template-columns: 1fr 1fr; }
+  .flow-steps::before { display: none; }
+
+  /* Tim: kolom ke bawah */
+  .team-grid        { flex-direction: column; align-items: center; }
+
+  /* Sembunyikan nav links, tampilkan hamburger jika ada */
+  .nav-links        { display: none; }
+}

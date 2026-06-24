@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi Jual Beli Saya — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0a3663; --orange: #e06a3b; --bg-light: #f4f7f6; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; background-color: var(--bg-light); }
+    nav { background: var(--navy); color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+    nav .logo { font-size: 20px; font-weight: 700; text-decoration: none; color: white; }
+    nav .logo span { color: var(--orange); }
+    nav .btn-back { color: white; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    h2 { color: var(--navy); margin-bottom: 30px; }
+    .transaction-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 20px; border-left: 5px solid var(--navy); }
+    .badge-status { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background-color: #d3f9d8; color: #2b8a3e; margin-bottom: 12px; }
+    .tx-details { font-size: 14px; color: #666; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Campus<span>Need</span></a>
+    <a href="dashboard.html" class="btn-back">← Kembali ke Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <h2>♻️ Riwayat Transaksi Modul Preloved (Sell)</h2>
+
+    <div class="transaction-card">
+      <span class="badge-status">✅ Pembayaran Sukses (Dana di-Escrow)</span>
+      <div>
+        <h3 id="txNamaPreloved" style="margin:0 0 10px 0;">Memuat nama barang...</h3>
+        <div class="tx-details">
+          <span>Jenis Transaksi: <strong>Pembelian Barang Preloved (Beli Putus)</strong></span><br>
+          <span>Total Transaksi: <strong id="txHargaPreloved">Rp0</strong></span><br>
+          <span>Penjual: <strong id="txPenjualPreloved">-</strong></span><br>
+          <span>Status Sistem Rekber: <span style="color: #2b8a3e; font-weight: bold;">Uang Aman Ditahan Kampus</span></span><br>
+          <span style="color: #444; display: block; margin-top: 8px;">📌 Langkah Selanjutnya: Silakan hubungi penjual di atas untuk janjian COD aman di area lobi atau gerbang kampus UIN Jakarta.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Membaca data kiriman dari halaman katalog preloved secara otomatis
+    const namaBarang = localStorage.getItem('preloved_nama') || "Kipas Angin Berdiri Cosmos";
+    const hargaBarang = parseInt(localStorage.getItem('preloved_harga')) || 80000;
+    const namaPenjual = localStorage.getItem('preloved_penjual') || "Rizky (Akuntansi)";
+
+    document.getElementById('txNamaPreloved').innerText = namaBarang;
+    document.getElementById('txHargaPreloved').innerText = 'Rp' + hargaBarang.toLocaleString('id-ID');
+    document.getElementById('txPenjualPreloved').innerText = namaPenjual;
+  </script>
+
+</body>
+</html>

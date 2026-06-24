@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasang Listing Baru — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a3663;
+      --orange: #e06a3b;
+      --bg-light: #f4f7f6;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      background-color: var(--bg-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      width: 100%;
+      max-width: 550px;
+      margin: 20px;
+    }
+    .form-header h2 {
+      color: var(--navy);
+      margin: 0 0 8px 0;
+    }
+    .form-header p {
+      color: #666;
+      font-size: 14px;
+      margin: 0 0 30px 0;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .price-input-container {
+      position: relative;
+    }
+    .price-input-container span {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      font-size: 14px;
+      color: #666;
+    }
+    .price-input-container input {
+      padding-left: 45px;
+    }
+    .btn-submit {
+      background-color: var(--navy);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-submit:hover {
+      background-color: #082a4d;
+    }
+    .btn-cancel {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #666;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .btn-cancel:hover {
+      color: var(--orange);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="form-header">
+      <h2>Pasang Listing Barang</h2>
+      <p>Isi detail barang yang ingin kamu sewakan atau jual ke sesama mahasiswa</p>
+    </div>
+
+    <form id="formTambahBarang">
+      
+      <div class="form-group">
+        <label for="jenisTransaksi">Jenis Transaksi</label>
+        <select id="jenisTransaksi" required>
+          <option value="sewa">🔑 Disewakan (Rent)</option>
+          <option value="preloved">♻️ Dijual (Preloved)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="namaBarang">Nama Barang</label>
+        <input type="text" id="namaBarang" placeholder="Contoh: Kamera Canon EOS 700D / Kipas Angin Cosmos" required />
+      </div>
+
+      <div class="form-group">
+        <label id="labelHarga" for="hargaBarang">Harga Sewa per Hari</label>
+        <div class="price-input-container">
+          <span>Rp</span>
+          <input type="number" id="hargaBarang" placeholder="Contoh: 50000" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="lokasi">Patokan Lokasi COD (Area Kampus)</label>
+        <input type="text" id="lokasi" placeholder="Contoh: Depan Fakultas Sains & Teknologi / Kost Gg. H. Jarian" required />
+      </div>
+
+      <div class="form-group">
+        <label for="deskripsi">Deskripsi & Kondisi Barang</label>
+        <textarea id="deskripsi" rows="3" placeholder="Jelaskan kondisi barang kelengkapan, mininus (jika ada), atau jaminan deposit..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Upload Barang</button>
+    </form>
+
+    <a href="dashboard.html" class="btn-cancel">✕ Batalkan & Kembali</a>
+  </div>
+
+  <script>
+    const jenisTransaksi = document.getElementById('jenisTransaksi');
+    const labelHarga = document.getElementById('labelHarga');
+
+    // UI UX Tweak: Mengubah label harga secara dinamis berdasarkan pilihan dropdown
+    jenisTransaksi.addEventListener('change', function() {
+      if (this.value === 'sewa') {
+        labelHarga.innerText = 'Harga Sewa per Hari';
+      } else {
+        labelHarga.innerText = 'Harga Jual Putus';
+      }
+    });
+
+    // Logika ketika form di-submit
+    document.getElementById('formTambahBarang').addEventListener('submit', function(e) {
+      e.preventDefault(); // Menahan refresh halaman bawaan browser
+      
+      const tipe = jenisTransaksi.value;
+      
+      alert('Selamat! Barang Anda berhasil ter-upload ke sistem CampusNeed. Akun KTM Anda otomatis tercatat sebagai pemilik sah barang.');
+      
+      // Pengalihan halaman dinamis berdasarkan jenis transaksi yang dipilih user
+      if (tipe === 'sewa') {
+        window.location.href = 'sewa.html';
+      } else {
+        window.location.href = 'preloved.html';
+      }
+    });
+  </script>
+
+</body>
+</html>

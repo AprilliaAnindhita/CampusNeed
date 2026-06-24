@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Sewa Barang — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a3663;
+      --orange: #e06a3b;
+      --bg-light: #f4f7f6;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      background-color: var(--bg-light);
+    }
+    nav {
+      background: var(--navy);
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      color: white;
+    }
+    nav .logo span { color: var(--orange); }
+    nav .btn-back {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 20px;
+    }
+    .catalog-header h2 {
+      color: var(--navy);
+      margin: 0;
+    }
+    .btn-upload {
+      background-color: var(--orange);
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .btn-upload:hover {
+      background-color: #c5572e;
+    }
+    .grid-catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .item-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-card:hover {
+      transform: translateY(-5px);
+    }
+    .item-img-mock {
+      height: 180px;
+      background: #e9ecef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+    }
+    .item-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .item-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      margin: 0 0 8px 0;
+    }
+    .item-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .item-meta {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .item-meta span {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .btn-rent-now {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: auto;
+      transition: 0.3s;
+    }
+    .btn-rent-now:hover {
+      background: #082a4d;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Campus<span>Need</span></a>
+    <a href="dashboard.html" class="btn-back">← Kembali ke Dashboard</a>
+  </nav>
+
+  <div class="container">
+    <div class="catalog-header">
+      <div>
+        <h2>🔑 Modul Sewa (Rent)</h2>
+        <p style="color: #666; margin: 5px 0 0 0;">Pinjam perangkat tugas kuliah aman dari mahasiswa sekitarmu</p>
+      </div>
+      <a href="tambah-barang.html" class="btn-upload">＋ Sewakan Barang Anda</a>
+    </div>
+
+    <div class="grid-catalog">
+      
+      <div class="item-card">
+        <div class="item-img-mock">📷</div>
+        <div class="item-body">
+          <h3 class="item-title">Kamera DSLR Canon EOS 700D</h3>
+          <div class="item-price">Rp50.000 / hari</div>
+          <div class="item-meta">
+            <span>📍 Jarak: 200m dari Kampus 1</span>
+            <span>👤 Pemilik: Aprillia (Teknik Informatika)</span>
+            <span style="color: green; font-weight: 600;">✅ Terverifikasi KTM</span>
+          </div>
+          <a href="#" class="btn-rent-now" onclick="bukaModalSewa('Kamera DSLR Canon EOS 700D', 50000)">Sewa Sekarang</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-img-mock">💻</div>
+        <div class="item-body">
+          <h3 class="item-title">Laptop ASUS ROG Core i7</h3>
+          <div class="item-price">Rp120.000 / hari</div>
+          <div class="item-meta">
+            <span>📍 Jarak: 500m (Sekitar Kost FST)</span>
+            <span>👤 Pemilik: Revany (Teknik Informatika)</span>
+            <span style="color: green; font-weight: 600;">✅ Terverifikasi KTM</span>
+          </div>
+          <a href="#" class="btn-rent-now" onclick="bukaModalSewa('Laptop ASUS ROG Core i7', 120000)">Sewa Sekarang</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-img-mock">📹</div>
+        <div class="item-body">
+          <h3 class="item-title">Tripod Kamera Takara Heavy Duty</h3>
+          <div class="item-price">Rp15.000 / hari</div>
+          <div class="item-meta">
+            <span>📍 Jarak: 100m (Gedung Pascasarjana)</span>
+            <span>👤 Pemilik: Ahmad (Sistem Informasi)</span>
+            <span style="color: green; font-weight: 600;">✅ Terverifikasi KTM</span>
+          </div>
+          <a href="#" class="btn-rent-now" onclick="bukaModalSewa('Tripod Kamera Takara Heavy Duty', 150000)">Sewa Sekarang</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-img-mock">🥼</div>
+        <div class="item-body">
+          <h3 class="item-title">Jas Laboratorium + Goggles (Size L)</h3>
+          <div class="item-price">Rp10.000 / hari</div>
+          <div class="item-meta">
+            <span>📍 Jarak: 300m (Kost belakang Kampus 2)</span>
+            <span>👤 Pemilik: Siti (Biologi)</span>
+            <span style="color: green; font-weight: 600;">✅ Terverifikasi KTM</span>
+          </div>
+          <a href="#" class="btn-rent-now" onclick="bukaModalSewa('Jas Laboratorium + Goggles (Size L)', 10000)">Sewa Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+      <h3 id="modalNamaBarang" style="color: var(--navy); margin-top: 0;">Detail Sewa</h3>
+      <p style="margin: 5px 0 20px 0; font-size: 14px; color: #666;">Tentukan durasi pinjam sesuai kebutuhan tugas kuliahmu.</p>
+      
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Durasi Sewa (Hari)</label>
+        <input type="number" id="modalDurasi" value="1" min="1" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">
+      </div>
+
+      <div style="background: #f4f7f6; padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; line-height: 1.6;">
+        <div>Harga Sewa: <strong id="modalTotalSewa">Rp0</strong></div>
+        <div style="color: #d9480f;">Deposit Jaminan (Wajib): <strong id="modalDeposit">Rp50.000</strong></div>
+        <hr style="border: none; border-top: 1px dashed #ccc; margin: 10px 0;">
+        <div style="font-size: 16px; font-weight: bold; color: var(--navy);">Total Pembayaran: <span id="modalGrandTotal">Rp0</span></div>
+        <small style="color: #666; display: block; margin-top: 5px;">*Dana deposit akan dikembalikan 100% setelah barang dikembalikan dengan aman.</small>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button onclick="tutupModal()" style="flex: 1; padding: 10px; background: #eee; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Batal</button>
+        <button onclick="prosesKeTransaksi()" style="flex: 2; padding: 10px; background: var(--navy); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Konfirmasi & Bayar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let barangTerpilih = {};
+
+    function bukaModalSewa(nama, hargaPerHari) {
+      barangTerpilih = { name: nama, price: hargaPerHari, deposit: 50000 };
+      document.getElementById('modalNamaBarang').innerText = nama;
+      document.getElementById('modalDurasi').value = 1;
+      hitungTotal();
+      document.getElementById('checkoutModal').style.display = 'flex';
+    }
+
+    function tutupModal() {
+      document.getElementById('checkoutModal').style.display = 'none';
+    }
+
+    function hitungTotal() {
+      const durasi = parseInt(document.getElementById('modalDurasi').value) || 1;
+      const totalSewa = barangTerpilih.price * durasi;
+      const grandTotal = totalSewa + barangTerpilih.deposit;
+
+      document.getElementById('modalTotalSewa').innerText = 'Rp' + totalSewa.toLocaleString('id-ID');
+      document.getElementById('modalDeposit').innerText = 'Rp' + barangTerpilih.deposit.toLocaleString('id-ID');
+      document.getElementById('modalGrandTotal').innerText = 'Rp' + grandTotal.toLocaleString('id-ID');
+    }
+
+    document.getElementById('modalDurasi').addEventListener('input', hitungTotal);
+
+    function prosesKeTransaksi() {
+      const durasi = parseInt(document.getElementById('modalDurasi').value) || 1;
+      const totalSewa = barangTerpilih.price * durasi;
+      
+      localStorage.setItem('checkout_type', 'sewa'); // Tambah baris ini
+      localStorage.setItem('checkout_nama', barangTerpilih.name);
+      localStorage.setItem('checkout_durasi', durasi);
+      localStorage.setItem('checkout_total_sewa', totalSewa);
+      localStorage.setItem('checkout_deposit', barangTerpilih.deposit);
+
+      // Langsung arahkan ke halaman pembayaran gateway simulasi
+      window.location.href = 'pembayaran.html'; 
+    }
+    
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a3663;
+      --orange: #e06a3b;
+      --bg-light: #f4f7f6;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .register-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      width: 100%;
+      max-width: 450px;
+    }
+    .register-header h2 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .register-header p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .btn-register {
+      background-color: var(--navy);
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-register:hover {
+      background-color: #082a4d;
+    }
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--orange);
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <div class="register-header">
+      <h2>Daftar CampusNeed</h2>
+      <p>Khusus Mahasiswa UIN Syarif Hidayatullah Jakarta</p>
+    </div>
+
+    <form id="formDaftar" action="#" method="POST">
+      <div class="form-group">
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama sesuai KTM" required />
+      </div>
+
+      <div class="form-group">
+        <label for="nim">NIM (Nomor Induk Mahasiswa)</label>
+        <input type="text" id="nim" placeholder="Contoh: 1123091000..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Kampus / Akun UIN</label>
+        <input type="email" id="email" placeholder="nama@apps.uinjkt.ac.id" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Buat password akun" required />
+      </div>
+
+      <button type="submit" class="btn-register">Daftar Sekarang</button>
+    </form>
+
+    <a href="index.html" class="back-home">← Kembali ke Beranda</a>
+  </div>
+
+  <script>
+    document.getElementById('formDaftar').addEventListener('submit', function(e) {
+      e.preventDefault(); // Menahan refresh halaman bawaan browser
+      
+      // Menampilkan notifikasi sukses simulasi
+      alert('Pendaftaran Berhasil! Akun Anda terverifikasi otomatis via sistem integrasi KTM UIN Jakarta.');
+      
+      // Otomatis pindah ke halaman dashboard
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerbang Pembayaran Aman — CampusNeed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0a3663; --orange: #e06a3b; --bg-light: #f4f7f6; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; background-color: var(--bg-light); color: #333; }
+    nav { background: var(--navy); color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+    nav .logo { font-size: 20px; font-weight: 700; text-decoration: none; color: white; }
+    nav .logo span { color: var(--orange); }
+    .container { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    .box { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    h2 { color: var(--navy); margin-top: 0; text-align: center; }
+    .total-amount { background: #ffe8cc; color: #d9480f; padding: 15px; border-radius: 8px; text-align: center; font-size: 24px; font-weight: 700; margin: 20px 0; }
+    .method-select { border: 2px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; gap: 15px; font-weight: 600; transition: 0.2s; }
+    .method-select:hover { border-color: var(--navy); background: #f8fafc; }
+    .method-select.active { border-color: var(--navy); background: #f0f4f8; }
+    .btn-pay { width: 100%; background: var(--navy); color: white; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+    .btn-pay:hover { background: #072647; }
+    
+    /* Overlay Loading screen */
+    .loader-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 54, 99, 0.95); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; color: white; }
+    .spinner { border: 6px solid #f3f3f3; border-top: 6px solid var(--orange); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 20px; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Campus<span>Need</span></a>
+    <span style="font-size: 14px; opacity: 0.8;">🔒 Secure Escrow Server</span>
+  </nav>
+
+  <div class="container">
+    <div class="box">
+      <h2>Simulasi Pembayaran</h2>
+      <p style="text-align: center; color: #666; font-size: 14px;" id="deskripsiBarang">Memuat detail transaksi...</p>
+      
+      <div class="total-amount" id="totalTagihan">Rp0</div>
+
+      <h4 style="margin-bottom: 10px;">Pilih Metode Pembayaran Simulasi:</h4>
+      
+      <div class="method-select active" onclick="pilihMetode(this)">
+        <span style="font-size: 24px;">🏦</span>
+        <div>
+          <div>Bank Mandiri Virtual Account</div>
+          <small style="color: #666; font-weight: normal;">8801-2345-6789-1123</small>
+        </div>
+      </div>
+
+      <div class="method-select" onclick="pilihMetode(this)">
+        <span style="font-size: 24px;">✨</span>
+        <div>
+          <div>BCA Virtual Account</div>
+          <small style="color: #666; font-weight: normal;">1234-5678-9012-3456</small>
+        </div>
+      </div>
+
+      <div class="method-select" onclick="pilihMetode(this)">
+        <span style="font-size: 24px;">📱</span>
+        <div>
+          <div>DANA / QRIS Kampus</div>
+          <small style="color: #666; font-weight: normal;">Konfirmasi Otomatis Instant</small>
+        </div>
+      </div>
+
+      <button class="btn-pay" onclick="eksekusiBayar()">Bayar Sekarang</button>
+    </div>
+  </div>
+
+  <div class="loader-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <h3 style="margin: 0;">Memproses Pembayaran Aman...</h3>
+    <p style="opacity: 0.7; font-size: 14px; margin-top: 5px;">Menghubungkan ke Sistem Rekber (Escrow) CampusNeed</p>
+  </div>
+
+  <script>
+    // Ambil data tipe transaksi dari localStorage
+    const type = localStorage.getItem('checkout_type');
+    let total = 0;
+    let namaBarang = "";
+
+    if (type === 'sewa') {
+      namaBarang = localStorage.getItem('checkout_nama');
+      const totalSewa = parseInt(localStorage.getItem('checkout_total_sewa')) || 0;
+      const deposit = parseInt(localStorage.getItem('checkout_deposit')) || 0;
+      total = totalSewa + deposit;
+      document.getElementById('deskripsiBarang').innerText = `Modul Sewa: ${namaBarang} (${localStorage.getItem('checkout_durasi')} Hari + Deposit Jaminan)`;
+    } else {
+      namaBarang = localStorage.getItem('preloved_nama');
+      total = parseInt(localStorage.getItem('preloved_harga')) || 0;
+      document.getElementById('deskripsiBarang').innerText = `Modul Preloved: ${namaBarang} (Beli Putus)`;
+    }
+
+    // Tampilkan total tagihan ke UI
+    document.getElementById('totalTagihan').innerText = 'Rp' + total.toLocaleString('id-ID');
+
+    function pilihMetode(elemen) {
+      // Hilangkan kelas active dari semua pilihan
+      document.querySelectorAll('.method-select').forEach(box => box.classList.remove('active'));
+      // Tambahkan ke yang diklik
+      elemen.classList.add('active');
+    }
+
+    function eksekusiBayar() {
+      // Tampilkan screen loading animasi biar keren pas demo depan dosen
+      document.getElementById('loadingOverlay').style.display = 'flex';
+
+      // Jalankan timer delay 2 detik seolah-olah sistem beneran mengecek transferan bank
+      setTimeout(() => {
+        document.getElementById('loadingOverlay').style.display = 'none';
+        alert('Sistem Escrow: Pembayaran Sukses Diterima! Dana Anda aman ditahan dalam sistem.');
+        
+        // Alihkan halaman berdasarkan tipe transaksi awal
+        if (type === 'sewa') {
+          window.location.href = 'transaksi-sewa.html';
+        } else {
+          window.location.href = 'transagma-preloved.html'; 
+          // koreksi nama file redirect tujuan yang benar di bawah ini:
+          window.location.href = 'transaksi-preloved.html';
+        }
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
